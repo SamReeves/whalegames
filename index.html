@@ -131,16 +131,16 @@
         .ui-banner h1 { text-align: center; }
       }
       .ui-banner--hero h1 { margin-bottom: 0; }
-      .ui-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+      /* six games: three rows of two wide cards, and one column on a phone */
+      .ui-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      @media (max-width: 640px) { .ui-grid { grid-template-columns: minmax(0, 1fr); } }
       .wg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 15px; color: var(--muted); }
       .wg-foot a { color: var(--text-strong); font-weight: 600; text-decoration: underline; text-decoration-color: var(--wg-gold); text-underline-offset: 3px; }
-      /* each game's own share card heads its card here, under a die's colour */
-      .ui-grid > .ui-card { border-top: 4px solid var(--wg-die, var(--wg-blue)); overflow: hidden; }
+      /* each game's own share card heads its card here; a card rises under the pointer */
+      .ui-grid > .ui-card { overflow: hidden; transition: transform var(--t-in) var(--ease-out), box-shadow var(--t-in) var(--ease-out); }
+      .ui-grid > .ui-card:is(:hover, :focus-visible) { transform: translateY(-8px); box-shadow: inset 0 1px 0 var(--edge), var(--shadow-lift); }
+      @media (prefers-reduced-motion: reduce) { .ui-grid > .ui-card { transition: none; } }
       .ui-card > .wg-card-art { display: block; width: calc(100% + 48px); max-width: none; height: auto; aspect-ratio: 800 / 420; object-fit: cover; margin: -24px -24px 20px; }
-      .ui-grid > .ui-card:nth-child(4n + 1) { --wg-die: var(--wg-red); }
-      .ui-grid > .ui-card:nth-child(4n + 2) { --wg-die: var(--wg-gold); }
-      .ui-grid > .ui-card:nth-child(4n + 3) { --wg-die: var(--wg-blue); }
-      .ui-grid > .ui-card:nth-child(4n + 4) { --wg-die: var(--wg-navy); }
     </style>
   </head>
   <body>
