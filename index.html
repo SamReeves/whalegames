@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>whalegames</title>
+    <title>Whale Games</title>
     <script>
       // Subdomain redirects. App Platform static sites cannot redirect
       // server-side to external hosts, so the page does it before painting.
@@ -20,7 +20,7 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="whalegames" />
+    <meta property="og:title" content="Whale Games" />
     <meta property="og:description" content="Small games and experiments." />
     <meta property="og:url" content="https://whalegames.net/" />
     <meta property="og:image" content="https://whalegames.net/og.jpg" />
@@ -122,66 +122,71 @@
       }
       .ui-banner::before { background: radial-gradient(60% 80% at 100% 100%, color-mix(in srgb, var(--wg-foam) 75%, transparent), transparent 70%), radial-gradient(50% 60% at 0% 0%, color-mix(in srgb, var(--wg-gold) 28%, transparent), transparent 70%); }
       .ui-banner::after { content: none; }
-      .ui-banner .ui-btn--primary { background: var(--wg-red); color: var(--wg-parchment); }
-      .ui-banner-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: clamp(16px, 4cqi, 48px); }
+      .ui-banner-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 4cqi, 48px); }
       .wg-logo { display: block; width: min(44cqi, 470px); height: auto; aspect-ratio: 775 / 764; mix-blend-mode: multiply;
         -webkit-mask-image: radial-gradient(closest-side, #000 96%, transparent); mask-image: radial-gradient(closest-side, #000 96%, transparent); }
       @container (max-width: 640px) {
         .ui-banner-inner { grid-template-columns: minmax(0, 1fr); }
         .wg-logo { order: -1; width: min(78cqi, 360px); margin-inline: auto; }
+        .ui-banner h1 { text-align: center; }
       }
-      .ui-brand img { border-radius: 50%; }
-      /* a die's colour on each game */
-      .ui-grid > .ui-card { border-top: 4px solid var(--wg-die, var(--wg-blue)); }
+      .ui-banner--hero h1 { margin-bottom: 0; }
+      .ui-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+      .wg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 15px; color: var(--muted); }
+      .wg-foot a { color: var(--text-strong); font-weight: 600; text-decoration: underline; text-decoration-color: var(--wg-gold); text-underline-offset: 3px; }
+      /* each game's own share card heads its card here, under a die's colour */
+      .ui-grid > .ui-card { border-top: 4px solid var(--wg-die, var(--wg-blue)); overflow: hidden; }
+      .ui-card > .wg-card-art { display: block; width: calc(100% + 48px); max-width: none; height: auto; aspect-ratio: 800 / 420; object-fit: cover; margin: -24px -24px 20px; }
       .ui-grid > .ui-card:nth-child(4n + 1) { --wg-die: var(--wg-red); }
       .ui-grid > .ui-card:nth-child(4n + 2) { --wg-die: var(--wg-gold); }
       .ui-grid > .ui-card:nth-child(4n + 3) { --wg-die: var(--wg-blue); }
-      .ui-grid > .ui-card:nth-child(4n + 4) { --wg-die: var(--wg-foam); }
+      .ui-grid > .ui-card:nth-child(4n + 4) { --wg-die: var(--wg-navy); }
     </style>
   </head>
   <body>
-    <div class="ui-topbar">
-      <header class="ui-top">
-        <a class="ui-brand" href="/" aria-label="whalegames home"><img src="/icon.png" alt="" width="36" height="36" />whalegames</a>
-        <nav class="ui-links" aria-label="Games">
-          <a class="ui-optional" href="https://sheep.whalegames.net">Three Sheep</a>
-          <a class="ui-optional" href="https://discloud.whalegames.net">Discloud</a>
-          <a class="ui-optional" href="https://basho.whalegames.net">basho</a>
-          <a class="ui-optional" href="https://blockulator.whalegames.net">blockulator</a>
-        </nav>
-      </header>
-    </div>
     <div class="ui-page">
       <main class="ui-wrap">
         <header class="ui-banner ui-banner--hero">
           <div class="ui-banner-inner">
-            <div>
-              <h1>whalegames</h1>
-              <p class="ui-lead">Small games and experiments.</p>
-              <p class="ui-actions"><a class="ui-btn ui-btn--primary" href="#games">Play</a></p>
-            </div>
+            <h1>Whale Games</h1>
             <img class="wg-logo" src="/logo.webp" width="775" height="764" alt="The whalegames logo: a whale breaching inside a ring of rope, its mouth full of dice." />
           </div>
         </header>
         <section class="ui-section" id="games">
-          <h2 class="ui-section-title">Games.</h2>
           <div class="ui-grid">
           <a class="ui-card ui-card--lift" href="https://sheep.whalegames.net">
+            <img class="wg-card-art" src="/cards/sheep.webp" width="800" height="420" alt="Three sheep grazing in an Impressionist meadow, painted in thick brushstrokes." loading="lazy" />
             <p class="ui-label">sheep.whalegames.net</p>
             <h3>Three Sheep</h3>
             <p>A meadow painted live, one brushstroke at a time. Three sheep, three wishes.</p>
           </a>
           <a class="ui-card ui-card--lift" href="https://discloud.whalegames.net">
+            <img class="wg-card-art" src="/cards/discloud.webp" width="800" height="420" alt="Discloud: a cloud with a chain of three linked dots." loading="lazy" />
             <p class="ui-label">discloud.whalegames.net</p>
             <h3>Discloud</h3>
             <p>The anti-word-cloud daily game. Say a word that has nothing to do with anything on the board.</p>
           </a>
+          <a class="ui-card ui-card--lift" href="https://tosim.whalegames.net">
+            <img class="wg-card-art" src="/cards/tosim.webp" width="800" height="420" alt="The title screen: Thousand Oaks, California. The town." loading="lazy" />
+            <p class="ui-label">tosim.whalegames.net</p>
+            <h3>Thousand Oaks Simulator</h3>
+            <p>The real Thousand Oaks, California, through a full day from sunrise to night. No story, no goals: just the town.</p>
+          </a>
           <a class="ui-card ui-card--lift" href="https://basho.whalegames.net">
+            <img class="wg-card-art" src="/cards/basho.webp" width="800" height="420" alt="basho.dev: a sumo ring drawn in thin lines." loading="lazy" />
             <p class="ui-label">basho.dev</p>
             <h3>basho</h3>
             <p>Sumo for language models.</p>
           </a>
+          <!-- Golden Hunt runs inside a merchant's Shopify store and has no page of its own to link to -->
+          <div class="ui-card">
+            <img class="wg-card-art" src="/cards/golden-hunt.webp" width="800" height="420" alt="A gold card embossed with a GH shield and the words Golden Hunt." loading="lazy" />
+            <p class="ui-label">in Shopify stores</p>
+            <h3>Golden Hunt</h3>
+            <p>A timed prize hunt. Follow the clue to a spot in the store; the first to find it wins.</p>
+          </div>
           <a class="ui-card ui-card--lift" href="https://blockulator.whalegames.net">
+            <img class="wg-card-art" src="/cards/blockulator.webp" width="800" height="420" alt="blockulator: a staircase of numbered blocks inside a circle." loading="lazy" />
             <p class="ui-label">blockulator.com</p>
             <h3>blockulator</h3>
             <p>Games at blockulator.com.</p>
@@ -190,13 +195,10 @@
         </section>
       </main>
       <footer class="ui-foot ui-wrap">
-        <nav aria-label="More">
-          <a href="https://securedataresearch.net">Secure Data Research</a>
-          <a href="https://blockulator.com">blockulator.com</a>
-          <a href="https://basho.dev">basho.dev</a>
-          <button class="ui-theme" data-ui-theme type="button">theme: auto</button>
-        </nav>
-        <p>whalegames.net</p>
+        <div class="wg-foot">
+          <p>Brought to you by <a href="https://securedataresearch.net">Secure Data Research</a></p>
+          <p>Powered by <a href="https://pipe.online">Pipe</a> and <a href="https://blockulator.com">Blockulator</a></p>
+        </div>
       </footer>
     </div>
   </body>
