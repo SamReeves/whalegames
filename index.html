@@ -131,9 +131,8 @@
         .ui-banner h1 { text-align: center; }
       }
       .ui-banner--hero h1 { margin-bottom: 0; }
-      .ui-brand img { border-radius: 50%; }
       .ui-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
-      .wg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-bottom: 10px; font-size: 15px; color: var(--muted); }
+      .wg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 15px; color: var(--muted); }
       .wg-foot a { color: var(--text-strong); font-weight: 600; text-decoration: underline; text-decoration-color: var(--wg-gold); text-underline-offset: 3px; }
       /* each game's own share card heads its card here, under a die's colour */
       .ui-grid > .ui-card { border-top: 4px solid var(--wg-die, var(--wg-blue)); overflow: hidden; }
@@ -145,11 +144,6 @@
     </style>
   </head>
   <body>
-    <div class="ui-topbar">
-      <header class="ui-top">
-        <a class="ui-brand" href="/" aria-label="Whale Games home"><img src="/icon.png" alt="" width="36" height="36" />Whale Games</a>
-      </header>
-    </div>
     <div class="ui-page">
       <main class="ui-wrap">
         <header class="ui-banner ui-banner--hero">
@@ -159,7 +153,6 @@
           </div>
         </header>
         <section class="ui-section" id="games">
-          <h2 class="ui-section-title">Games.</h2>
           <div class="ui-grid">
           <a class="ui-card ui-card--lift" href="https://sheep.whalegames.net">
             <img class="wg-card-art" src="/cards/sheep.webp" width="800" height="420" alt="Three sheep grazing in an Impressionist meadow, painted in thick brushstrokes." loading="lazy" />
@@ -206,7 +199,6 @@
           <p>Brought to you by <a href="https://securedataresearch.net">Secure Data Research</a></p>
           <p>Powered by <a href="https://pipe.online">Pipe</a> and <a href="https://blockulator.com">Blockulator</a></p>
         </div>
-        <p><button class="ui-theme" data-ui-theme type="button">theme: auto</button></p>
       </footer>
     </div>
   </body>
