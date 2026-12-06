@@ -131,8 +131,9 @@
         .wg-logo { order: -1; width: min(78cqi, 360px); margin-inline: auto; }
       }
       .ui-brand img { border-radius: 50%; }
-      /* a die's colour on each game */
-      .ui-grid > .ui-card { border-top: 4px solid var(--wg-die, var(--wg-blue)); }
+      /* each game's own share card heads its card here, under a die's colour */
+      .ui-grid > .ui-card { border-top: 4px solid var(--wg-die, var(--wg-blue)); overflow: hidden; }
+      .ui-card > .wg-card-art { display: block; width: calc(100% + 48px); max-width: none; height: auto; aspect-ratio: 800 / 420; object-fit: cover; margin: -24px -24px 20px; }
       .ui-grid > .ui-card:nth-child(4n + 1) { --wg-die: var(--wg-red); }
       .ui-grid > .ui-card:nth-child(4n + 2) { --wg-die: var(--wg-gold); }
       .ui-grid > .ui-card:nth-child(4n + 3) { --wg-die: var(--wg-blue); }
@@ -167,21 +168,25 @@
           <h2 class="ui-section-title">Games.</h2>
           <div class="ui-grid">
           <a class="ui-card ui-card--lift" href="https://sheep.whalegames.net">
+            <img class="wg-card-art" src="/cards/sheep.webp" width="800" height="420" alt="Three sheep grazing in an Impressionist meadow, painted in thick brushstrokes." loading="lazy" />
             <p class="ui-label">sheep.whalegames.net</p>
             <h3>Three Sheep</h3>
             <p>A meadow painted live, one brushstroke at a time. Three sheep, three wishes.</p>
           </a>
           <a class="ui-card ui-card--lift" href="https://discloud.whalegames.net">
+            <img class="wg-card-art" src="/cards/discloud.webp" width="800" height="420" alt="Discloud: a cloud with a chain of three linked dots." loading="lazy" />
             <p class="ui-label">discloud.whalegames.net</p>
             <h3>Discloud</h3>
             <p>The anti-word-cloud daily game. Say a word that has nothing to do with anything on the board.</p>
           </a>
           <a class="ui-card ui-card--lift" href="https://basho.whalegames.net">
+            <img class="wg-card-art" src="/cards/basho.webp" width="800" height="420" alt="basho.dev: a sumo ring drawn in thin lines." loading="lazy" />
             <p class="ui-label">basho.dev</p>
             <h3>basho</h3>
             <p>Sumo for language models.</p>
           </a>
           <a class="ui-card ui-card--lift" href="https://blockulator.whalegames.net">
+            <img class="wg-card-art" src="/cards/blockulator.webp" width="800" height="420" alt="blockulator: a staircase of numbered blocks inside a circle." loading="lazy" />
             <p class="ui-label">blockulator.com</p>
             <h3>blockulator</h3>
             <p>Games at blockulator.com.</p>
