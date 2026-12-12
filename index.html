@@ -26,13 +26,12 @@
     <meta property="og:image" content="https://whalegames.net/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f5efdc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c273d" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0c273d" />
     <!-- The look is sdr-ui 0.9.0 (securedataresearch/sdr-ui), shared by every Secure Data Research site, pinned
          here with its integrity hashes. To move to a new release: deno run -A ../sdr-ui/tools/pin.ts X.Y.Z, then replace
          the version, the three hashes and the critical colours below. -->
-    <style id="ui-critical">html{background:#f5efdc;color:#0c273d}@media (prefers-color-scheme:dark){html:not([data-theme=light]){background:#0c273d;color:#f5efdc}}@view-transition{navigation:auto}</style>
+    <style id="ui-critical">html{background:#0c273d;color:#f5efdc}@view-transition{navigation:auto}</style>
     <script src="https://ui.securedataresearch.net/v0.9.0/boot.js" integrity="sha384-DtK/h6DTZ6qK7ORBVT2ehLYnbmj0kRyng894/ISM6ICFmGSHKyMOkBaXXN/eH4g3" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://ui.securedataresearch.net" crossorigin />
     <link rel="preload" href="https://ui.securedataresearch.net/v0.9.0/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
@@ -41,8 +40,9 @@
     <style>
       /* whalegames' own colours, over sdr-ui's. Six, all sampled from the logo (logo.webp):
          the dice red, the whale blue, the rope gold, the ring navy, the sea foam and the parchment.
-         Everything else here is one of the six, or a mix of two of them. */
-      :root {
+         Everything else here is one of the six, or a mix of two of them.
+         One theme, the deep water, on a light or a dark system alike: the second selector outranks sdr-ui's own dark-mode block. */
+      :root, :root:not([data-theme="light"]) {
         --wg-red: #aa4442;
         --wg-blue: #2b647e;
         --wg-gold: #dbb369;
@@ -52,48 +52,8 @@
 
         --ink: var(--wg-navy);
         --red: var(--wg-red); --gold: var(--wg-gold); --sapphire: var(--wg-blue);
-        --bg: var(--wg-parchment);
-        --text-strong: var(--wg-navy);
-        --text: var(--wg-navy);
-        --muted: color-mix(in srgb, var(--wg-navy) 78%, var(--wg-parchment));
-        --faint: var(--wg-blue);
-        --line: color-mix(in srgb, var(--wg-navy) 12%, transparent);
-        --line-2: color-mix(in srgb, var(--wg-navy) 22%, transparent);
         --rule: var(--wg-gold);
-        --tint: color-mix(in srgb, var(--wg-navy) 4%, transparent);
-        --fill: color-mix(in srgb, var(--wg-gold) 22%, var(--wg-parchment));
-        --accent: var(--wg-blue);
-        --accent-soft: var(--wg-foam);
-        --on-accent: var(--wg-parchment);
         --bad: var(--wg-red);
-        --surface: color-mix(in srgb, var(--wg-parchment) 55%, transparent);
-        --surface-hi: color-mix(in srgb, var(--wg-parchment) 85%, transparent);
-        --surface-solid: var(--wg-parchment);
-        --edge: color-mix(in srgb, var(--wg-parchment) 85%, transparent);
-        --mesh: radial-gradient(56% 42% at 6% -4%, color-mix(in srgb, var(--wg-blue) 20%, transparent), transparent 72%), radial-gradient(48% 40% at 100% 6%, color-mix(in srgb, var(--wg-gold) 30%, transparent), transparent 70%), radial-gradient(60% 46% at 74% 104%, color-mix(in srgb, var(--wg-foam) 70%, transparent), transparent 72%), radial-gradient(40% 34% at 0% 92%, color-mix(in srgb, var(--wg-red) 10%, transparent), transparent 70%);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --bg: var(--wg-navy);
-          --text-strong: var(--wg-parchment);
-          --text: var(--wg-parchment);
-          --muted: var(--wg-foam);
-          --faint: var(--wg-gold);
-          --line: color-mix(in srgb, var(--wg-foam) 14%, transparent);
-          --line-2: color-mix(in srgb, var(--wg-foam) 26%, transparent);
-          --tint: color-mix(in srgb, var(--wg-foam) 5%, transparent);
-          --fill: color-mix(in srgb, var(--wg-blue) 30%, var(--wg-navy));
-          --accent: var(--wg-gold);
-          --accent-soft: color-mix(in srgb, var(--wg-blue) 40%, var(--wg-navy));
-          --on-accent: var(--wg-navy);
-          --surface: color-mix(in srgb, var(--wg-blue) 30%, transparent);
-          --surface-hi: color-mix(in srgb, var(--wg-blue) 50%, transparent);
-          --surface-solid: color-mix(in srgb, var(--wg-blue) 30%, var(--wg-navy));
-          --edge: color-mix(in srgb, var(--wg-foam) 10%, transparent);
-          --mesh: radial-gradient(56% 42% at 6% -4%, color-mix(in srgb, var(--wg-blue) 55%, transparent), transparent 72%), radial-gradient(48% 40% at 100% 6%, color-mix(in srgb, var(--wg-gold) 14%, transparent), transparent 70%), radial-gradient(60% 46% at 74% 104%, color-mix(in srgb, var(--wg-blue) 40%, transparent), transparent 72%), radial-gradient(40% 34% at 0% 92%, color-mix(in srgb, var(--wg-red) 22%, transparent), transparent 70%);
-        }
-      }
-      :root[data-theme="dark"] {
         --bg: var(--wg-navy);
         --text-strong: var(--wg-parchment);
         --text: var(--wg-parchment);
@@ -110,14 +70,18 @@
         --surface-hi: color-mix(in srgb, var(--wg-blue) 50%, transparent);
         --surface-solid: color-mix(in srgb, var(--wg-blue) 30%, var(--wg-navy));
         --edge: color-mix(in srgb, var(--wg-foam) 10%, transparent);
-        --mesh: radial-gradient(56% 42% at 6% -4%, color-mix(in srgb, var(--wg-blue) 55%, transparent), transparent 72%), radial-gradient(48% 40% at 100% 6%, color-mix(in srgb, var(--wg-gold) 14%, transparent), transparent 70%), radial-gradient(60% 46% at 74% 104%, color-mix(in srgb, var(--wg-blue) 40%, transparent), transparent 72%), radial-gradient(40% 34% at 0% 92%, color-mix(in srgb, var(--wg-red) 22%, transparent), transparent 70%);
+        /* the deep water: sea blue under the banner sinking to navy, a faint swell over all of it */
+        --mesh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 12 Q30 5 60 12 T120 12' fill='none' stroke='%23c2e0e3' stroke-opacity='.07' stroke-width='1.3'/%3E%3C/svg%3E") 0 0 / 120px 24px,
+          radial-gradient(60% 40% at 50% -5%, color-mix(in srgb, var(--wg-foam) 22%, transparent), transparent 70%),
+          radial-gradient(50% 50% at 10% 100%, color-mix(in srgb, var(--wg-blue) 55%, transparent), transparent 70%),
+          linear-gradient(to bottom, var(--wg-blue), color-mix(in srgb, var(--wg-blue) 50%, var(--wg-navy)) 40%, var(--wg-navy));
       }
-      /* The banner is the logo's navy, in both themes: a faint swell of waves, the logo glowing a little, a gold rope along its foot. */
+      /* The banner is the logo's navy: a faint swell of waves, the logo glowing a little, a gold rope along its foot. */
       .ui-banner {
         min-height: 0;
         background: var(--wg-navy);
         border: 1px solid color-mix(in srgb, var(--wg-foam) 12%, transparent);
-        box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--wg-navy) 70%, transparent);
+        box-shadow: 0 18px 50px -18px rgb(0 0 0 / .6);
         --on-dark: var(--wg-parchment);
         --text-on-banner-shadow: none;
       }
@@ -141,13 +105,18 @@
       .wg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 14px; color: var(--muted); }
       .wg-foot a { color: var(--text-strong); font-weight: 600; text-decoration: underline; text-decoration-color: var(--wg-gold); text-underline-offset: 3px; }
       /* each game's own share card heads its card here; a card rises a little under the pointer */
-      .ui-grid > .ui-card { overflow: hidden; padding: 16px 16px 16px; transition: transform var(--t-in) var(--ease-out), box-shadow var(--t-in) var(--ease-out); }
-      .ui-grid > .ui-card:is(:hover, :focus-visible) { transform: translateY(-4px); box-shadow: inset 0 1px 0 var(--edge), var(--shadow-lift); }
-      @media (prefers-reduced-motion: reduce) { .ui-grid > .ui-card { transition: none; } }
-      .ui-card > .wg-card-art { display: block; width: calc(100% + 32px); max-width: none; height: auto; aspect-ratio: 800 / 420; object-fit: cover; margin: -16px -16px 14px; }
-      .ui-grid .ui-card .ui-label { font-size: 12px; }
-      .ui-grid .ui-card h3 { margin: 4px 0 6px; font-size: 17px; }
-      .ui-grid .ui-card p:not(.ui-label) { font-size: 14.5px; line-height: 1.45; }
+      /* a card is its game's picture over a slim strip: the name, and where it lives. The game's line rises over the picture under the pointer. */
+      .ui-grid > .ui-card { overflow: hidden; padding: 0 14px 12px; transition: transform var(--t-in) var(--ease-out), box-shadow var(--t-in) var(--ease-out); }
+      .ui-grid > .ui-card:is(:hover, :focus-visible) { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--wg-gold), var(--shadow-lift); }
+      @media (prefers-reduced-motion: reduce) { .ui-grid > .ui-card, .wg-blurb { transition: none; } }
+      .wg-art { position: relative; margin: 0 -14px 10px; }
+      .wg-card-art { display: block; width: 100%; height: auto; aspect-ratio: 800 / 420; object-fit: cover; }
+      .ui-grid .ui-card .wg-blurb { position: absolute; inset: auto 0 0 0; margin: 0; padding: 28px 14px 10px; font-size: 14px; line-height: 1.4; color: var(--wg-parchment);
+        background: linear-gradient(to top, rgb(12 39 61 / .95) 0%, rgb(12 39 61 / .8) 60%, transparent);
+        opacity: 0; transform: translateY(6px); transition: opacity var(--t-in) var(--ease-out), transform var(--t-in) var(--ease-out); }
+      .ui-card:is(:hover, :focus-visible) .wg-blurb { opacity: 1; transform: none; }
+      .ui-grid .ui-card h3 { margin: 0; font-size: 16px; line-height: 1.25; }
+      .ui-grid .ui-card .ui-label { margin-top: 3px; font-size: 11px; color: var(--wg-gold); }
     </style>
   </head>
   <body>
@@ -163,47 +132,61 @@
         <section class="ui-section" id="games">
           <div class="ui-grid">
           <a class="ui-card ui-card--lift" href="https://firesale.whalegames.net">
-            <img class="wg-card-art" src="/cards/fire-sale.webp" width="800" height="420" alt="The pixel-art title screen: Fire Sale: Aisle 41 in gold, Brandon cheering under a spotlight beside a Start Run menu." loading="lazy" />
-            <p class="ui-label">firesale.whalegames.net</p>
+            <div class="wg-art">
+              <img class="wg-card-art" src="/cards/fire-sale.webp" width="800" height="420" alt="The pixel-art title screen: Fire Sale: Aisle 41 in gold, Brandon cheering under a spotlight beside a Start Run menu." loading="lazy" />
+              <p class="wg-blurb">Push a squeaky cart through a burning wholesale club and reach the birthday cake before the fire does.</p>
+            </div>
             <h3>Fire Sale: Aisle 41</h3>
-            <p>Push a squeaky cart through a burning wholesale club and reach the birthday cake before the fire does.</p>
+            <p class="ui-label">firesale.whalegames.net</p>
           </a>
           <a class="ui-card ui-card--lift" href="https://sheep.whalegames.net">
-            <img class="wg-card-art" src="/cards/sheep.webp" width="800" height="420" alt="Three sheep grazing in an Impressionist meadow, painted in thick brushstrokes." loading="lazy" />
-            <p class="ui-label">sheep.whalegames.net</p>
+            <div class="wg-art">
+              <img class="wg-card-art" src="/cards/sheep.webp" width="800" height="420" alt="Three sheep grazing in an Impressionist meadow, painted in thick brushstrokes." loading="lazy" />
+              <p class="wg-blurb">A meadow painted live, one brushstroke at a time. Three sheep, three wishes.</p>
+            </div>
             <h3>Three Sheep</h3>
-            <p>A meadow painted live, one brushstroke at a time. Three sheep, three wishes.</p>
+            <p class="ui-label">sheep.whalegames.net</p>
           </a>
           <a class="ui-card ui-card--lift" href="https://discloud.whalegames.net">
-            <img class="wg-card-art" src="/cards/discloud.webp" width="800" height="420" alt="Discloud: a cloud with a chain of three linked dots." loading="lazy" />
-            <p class="ui-label">discloud.whalegames.net</p>
+            <div class="wg-art">
+              <img class="wg-card-art" src="/cards/discloud.webp" width="800" height="420" alt="Discloud: a cloud with a chain of three linked dots." loading="lazy" />
+              <p class="wg-blurb">The anti-word-cloud daily game. Say a word that has nothing to do with anything on the board.</p>
+            </div>
             <h3>Discloud</h3>
-            <p>The anti-word-cloud daily game. Say a word that has nothing to do with anything on the board.</p>
+            <p class="ui-label">discloud.whalegames.net</p>
           </a>
           <a class="ui-card ui-card--lift" href="https://tosim.whalegames.net">
-            <img class="wg-card-art" src="/cards/tosim.webp" width="800" height="420" alt="The title screen: Thousand Oaks, California. The town." loading="lazy" />
-            <p class="ui-label">tosim.whalegames.net</p>
+            <div class="wg-art">
+              <img class="wg-card-art" src="/cards/tosim.webp" width="800" height="420" alt="The title screen: Thousand Oaks, California. The town." loading="lazy" />
+              <p class="wg-blurb">The real Thousand Oaks, California, through a full day from sunrise to night. No story, no goals: just the town.</p>
+            </div>
             <h3>Thousand Oaks Simulator</h3>
-            <p>The real Thousand Oaks, California, through a full day from sunrise to night. No story, no goals: just the town.</p>
+            <p class="ui-label">tosim.whalegames.net</p>
           </a>
           <a class="ui-card ui-card--lift" href="https://basho.whalegames.net">
-            <img class="wg-card-art" src="/cards/basho.webp" width="800" height="420" alt="basho.dev: a sumo ring drawn in thin lines." loading="lazy" />
-            <p class="ui-label">basho.dev</p>
+            <div class="wg-art">
+              <img class="wg-card-art" src="/cards/basho.webp" width="800" height="420" alt="basho.dev: a sumo ring drawn in thin lines." loading="lazy" />
+              <p class="wg-blurb">Sumo for language models.</p>
+            </div>
             <h3>basho</h3>
-            <p>Sumo for language models.</p>
+            <p class="ui-label">basho.dev</p>
           </a>
           <!-- Golden Hunt runs inside a merchant's Shopify store and has no page of its own to link to -->
           <div class="ui-card">
-            <img class="wg-card-art" src="/cards/golden-hunt.webp" width="800" height="420" alt="A gold card embossed with a GH shield and the words Golden Hunt." loading="lazy" />
-            <p class="ui-label">in Shopify stores</p>
+            <div class="wg-art">
+              <img class="wg-card-art" src="/cards/golden-hunt.webp" width="800" height="420" alt="A gold card embossed with a GH shield and the words Golden Hunt." loading="lazy" />
+              <p class="wg-blurb">A timed prize hunt. Follow the clue to a spot in the store; the first to find it wins.</p>
+            </div>
             <h3>Golden Hunt</h3>
-            <p>A timed prize hunt. Follow the clue to a spot in the store; the first to find it wins.</p>
+            <p class="ui-label">in Shopify stores</p>
           </div>
           <a class="ui-card ui-card--lift" href="https://blockulator.whalegames.net">
-            <img class="wg-card-art" src="/cards/blockulator.webp" width="800" height="420" alt="blockulator: a staircase of numbered blocks inside a circle." loading="lazy" />
-            <p class="ui-label">blockulator.com</p>
+            <div class="wg-art">
+              <img class="wg-card-art" src="/cards/blockulator.webp" width="800" height="420" alt="blockulator: a staircase of numbered blocks inside a circle." loading="lazy" />
+              <p class="wg-blurb">Games at blockulator.com.</p>
+            </div>
             <h3>blockulator</h3>
-            <p>Games at blockulator.com.</p>
+            <p class="ui-label">blockulator.com</p>
           </a>
           </div>
         </section>
