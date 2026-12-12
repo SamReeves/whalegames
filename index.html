@@ -122,31 +122,32 @@
       }
       .ui-banner::before { background: radial-gradient(60% 80% at 100% 100%, color-mix(in srgb, var(--wg-foam) 75%, transparent), transparent 70%), radial-gradient(50% 60% at 0% 0%, color-mix(in srgb, var(--wg-gold) 28%, transparent), transparent 70%); }
       .ui-banner::after { content: none; }
-      .ui-banner-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 4cqi, 48px); }
-      .wg-logo { display: block; width: min(44cqi, 470px); height: auto; aspect-ratio: 775 / 764; mix-blend-mode: multiply;
+      /* A compact banner: the logo beside the title, no taller than it needs to be. */
+      .ui-banner { min-height: 0; }
+      .ui-banner-inner { display: flex; align-items: center; gap: clamp(14px, 3cqi, 28px); padding: clamp(14px, 3cqi, 28px) clamp(18px, 4cqi, 40px); }
+      .wg-logo { order: -1; flex: none; display: block; width: clamp(72px, 14cqi, 136px); height: auto; aspect-ratio: 775 / 764; mix-blend-mode: multiply;
         -webkit-mask-image: radial-gradient(closest-side, #000 96%, transparent); mask-image: radial-gradient(closest-side, #000 96%, transparent); }
-      @container (max-width: 640px) {
-        .ui-banner-inner { grid-template-columns: minmax(0, 1fr); }
-        .wg-logo { order: -1; width: min(78cqi, 360px); margin-inline: auto; }
-        .ui-banner h1 { text-align: center; }
-      }
-      .ui-banner--hero h1 { margin-bottom: 0; }
-      /* seven games: rows of two wide cards (the last holds one), and one column on a phone */
-      .ui-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      @media (max-width: 640px) { .ui-grid { grid-template-columns: minmax(0, 1fr); } }
-      .wg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 15px; color: var(--muted); }
+      .ui-banner h1 { margin: 0; font-size: clamp(30px, 6cqi, 52px); line-height: 1; letter-spacing: -.035em; }
+      /* the page's column stops at a width where three or four cards sit in a row */
+      main.ui-wrap, .ui-foot.ui-wrap { max-width: 1240px; }
+      .ui-section { padding-block: clamp(24px, 3.5vw, 40px) 0; }
+      .ui-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+      .wg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 14px; color: var(--muted); }
       .wg-foot a { color: var(--text-strong); font-weight: 600; text-decoration: underline; text-decoration-color: var(--wg-gold); text-underline-offset: 3px; }
-      /* each game's own share card heads its card here; a card rises under the pointer */
-      .ui-grid > .ui-card { overflow: hidden; transition: transform var(--t-in) var(--ease-out), box-shadow var(--t-in) var(--ease-out); }
-      .ui-grid > .ui-card:is(:hover, :focus-visible) { transform: translateY(-8px); box-shadow: inset 0 1px 0 var(--edge), var(--shadow-lift); }
+      /* each game's own share card heads its card here; a card rises a little under the pointer */
+      .ui-grid > .ui-card { overflow: hidden; padding: 16px 16px 16px; transition: transform var(--t-in) var(--ease-out), box-shadow var(--t-in) var(--ease-out); }
+      .ui-grid > .ui-card:is(:hover, :focus-visible) { transform: translateY(-4px); box-shadow: inset 0 1px 0 var(--edge), var(--shadow-lift); }
       @media (prefers-reduced-motion: reduce) { .ui-grid > .ui-card { transition: none; } }
-      .ui-card > .wg-card-art { display: block; width: calc(100% + 48px); max-width: none; height: auto; aspect-ratio: 800 / 420; object-fit: cover; margin: -24px -24px 20px; }
+      .ui-card > .wg-card-art { display: block; width: calc(100% + 32px); max-width: none; height: auto; aspect-ratio: 800 / 420; object-fit: cover; margin: -16px -16px 14px; }
+      .ui-grid .ui-card .ui-label { font-size: 12px; }
+      .ui-grid .ui-card h3 { margin: 4px 0 6px; font-size: 17px; }
+      .ui-grid .ui-card p:not(.ui-label) { font-size: 14.5px; line-height: 1.45; }
     </style>
   </head>
   <body>
     <div class="ui-page">
       <main class="ui-wrap">
-        <header class="ui-banner ui-banner--hero">
+        <header class="ui-banner">
           <div class="ui-banner-inner">
             <h1>Whale Games</h1>
             <img class="wg-logo" src="/logo.webp" width="775" height="764" alt="The whalegames logo: a whale breaching inside a ring of rope, its mouth full of dice." />
