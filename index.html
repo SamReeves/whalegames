@@ -131,7 +131,7 @@
         .ui-banner h1 { text-align: center; }
       }
       .ui-banner--hero h1 { margin-bottom: 0; }
-      /* six games: three rows of two wide cards, and one column on a phone */
+      /* seven games: rows of two wide cards (the last holds one), and one column on a phone */
       .ui-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       @media (max-width: 640px) { .ui-grid { grid-template-columns: minmax(0, 1fr); } }
       .wg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 15px; color: var(--muted); }
@@ -154,6 +154,12 @@
         </header>
         <section class="ui-section" id="games">
           <div class="ui-grid">
+          <a class="ui-card ui-card--lift" href="https://firesale.whalegames.net">
+            <img class="wg-card-art" src="/cards/fire-sale.webp" width="800" height="420" alt="The pixel-art title screen: Fire Sale: Aisle 41 in gold, Brandon cheering under a spotlight beside a Start Run menu." loading="lazy" />
+            <p class="ui-label">firesale.whalegames.net</p>
+            <h3>Fire Sale: Aisle 41</h3>
+            <p>Push a squeaky cart through a burning wholesale club and reach the birthday cake before the fire does.</p>
+          </a>
           <a class="ui-card ui-card--lift" href="https://sheep.whalegames.net">
             <img class="wg-card-art" src="/cards/sheep.webp" width="800" height="420" alt="Three sheep grazing in an Impressionist meadow, painted in thick brushstrokes." loading="lazy" />
             <p class="ui-label">sheep.whalegames.net</p>
